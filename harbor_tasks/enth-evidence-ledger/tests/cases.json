@@ -1,0 +1,1644 @@
+[
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "reported_only",
+      "last_verified_checkpoint_id": null,
+      "reconstructable_prefix_fs": 0,
+      "recorded_prefix_fs": 28400,
+      "reported_checkpoint_fs": 28400,
+      "reported_saved_fs": 28000
+    },
+    "input": {
+      "artifacts": [],
+      "input_bundle_id": "cpu-007-inputs",
+      "run_id": "cpu-007",
+      "segments": [
+        {
+          "checkpoint_end_fs": 28400,
+          "consumed_checkpoint": null,
+          "id": "cpu-summary",
+          "input_bundle_id": "cpu-007-inputs",
+          "parent_segment": null,
+          "produced_checkpoint": "cpu-text-observation",
+          "reported_saved_fs": 28000,
+          "run_id": "cpu-007",
+          "start_fs": 0
+        }
+      ]
+    },
+    "name": "public_cpu_summary"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "reported_only",
+      "last_verified_checkpoint_id": null,
+      "reconstructable_prefix_fs": 0,
+      "recorded_prefix_fs": 0,
+      "reported_checkpoint_fs": null,
+      "reported_saved_fs": 700000
+    },
+    "input": {
+      "artifacts": [],
+      "input_bundle_id": "colab-010-inputs",
+      "run_id": "colab-010",
+      "segments": [
+        {
+          "checkpoint_end_fs": null,
+          "consumed_checkpoint": null,
+          "id": "colab-summary",
+          "input_bundle_id": "colab-010-inputs",
+          "parent_segment": null,
+          "produced_checkpoint": null,
+          "reported_saved_fs": 700000,
+          "run_id": "colab-010",
+          "start_fs": 0
+        }
+      ]
+    },
+    "name": "public_colab_summary"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "reconstructable",
+      "last_verified_checkpoint_id": "c3",
+      "reconstructable_prefix_fs": 10900,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "full_unordered_chain"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "missing_middle_checkpoint"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "reported_only",
+      "last_verified_checkpoint_id": null,
+      "reconstructable_prefix_fs": 0,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "no_retained_inputs"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "hash_conflict"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "duplicate_inventory_id"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "foreign",
+          "segment_id": "s2",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "foreign_inventory_run"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "unmatched_producing_segment"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "unmatched_artifact_time"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "reported_only",
+      "last_verified_checkpoint_id": null,
+      "reconstructable_prefix_fs": 0,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "x",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "x",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "malformed_matching_hashes"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "reported_only",
+      "last_verified_checkpoint_id": null,
+      "reconstructable_prefix_fs": 0,
+      "recorded_prefix_fs": 10900,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "nonpositive_size"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 4200,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "other",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        }
+      ]
+    },
+    "name": "different_consumed_checkpoint"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 4200,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4210
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        }
+      ]
+    },
+    "name": "gap"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 4200,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "other",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        }
+      ]
+    },
+    "name": "wrong_input_identity"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "reconstructable",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 4200,
+      "reported_checkpoint_fs": 4200,
+      "reported_saved_fs": 4000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "foreign",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "foreign_segment_claim"
+  },
+  {
+    "expected": {
+      "chain_stop": "ambiguous_branch",
+      "classification": "partial",
+      "last_verified_checkpoint_id": "c1",
+      "reconstructable_prefix_fs": 4200,
+      "recorded_prefix_fs": 4200,
+      "reported_checkpoint_fs": 9100,
+      "reported_saved_fs": 9000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2-alt",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "alt",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "ambiguous_branch"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "reported_only",
+      "last_verified_checkpoint_id": null,
+      "reconstructable_prefix_fs": 0,
+      "recorded_prefix_fs": 0,
+      "reported_checkpoint_fs": 10900,
+      "reported_saved_fs": 10000
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": [
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 10900,
+          "consumed_checkpoint": "c2",
+          "id": "s3",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s2",
+          "produced_checkpoint": "c3",
+          "reported_saved_fs": 10000,
+          "run_id": "synthetic",
+          "start_fs": 9100
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "consumed_checkpoint": null,
+          "id": "s1",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": null,
+          "produced_checkpoint": "c1",
+          "reported_saved_fs": 4000,
+          "run_id": "synthetic",
+          "start_fs": 0
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "consumed_checkpoint": "c1",
+          "id": "s2",
+          "input_bundle_id": "inputs-s0",
+          "parent_segment": "s1",
+          "produced_checkpoint": "c2",
+          "reported_saved_fs": 9000,
+          "run_id": "synthetic",
+          "start_fs": 4200
+        }
+      ]
+    },
+    "name": "duplicate_root_id"
+  },
+  {
+    "expected": {
+      "chain_stop": "end_of_chain",
+      "classification": "no_evidence",
+      "last_verified_checkpoint_id": null,
+      "reconstructable_prefix_fs": 0,
+      "recorded_prefix_fs": 0,
+      "reported_checkpoint_fs": null,
+      "reported_saved_fs": null
+    },
+    "input": {
+      "artifacts": [
+        {
+          "checkpoint_end_fs": 10900,
+          "expected_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "id": "c3",
+          "kind": "checkpoint",
+          "observed_sha256": "7c1c97df17c066924822b0af09a65251554962c61e23329aed04cd19020dc3b8",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s3",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": null,
+          "expected_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "id": "inputs-s0",
+          "kind": "inputs",
+          "observed_sha256": "983dff37b30c14ea9551d6c72f52d39ab7094ef38839ab0924f9307cde1cc4ca",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": null,
+          "size_bytes": 9
+        },
+        {
+          "checkpoint_end_fs": 4200,
+          "expected_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "id": "c1",
+          "kind": "checkpoint",
+          "observed_sha256": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1bee00e75a545147a27dadd982",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s1",
+          "size_bytes": 2
+        },
+        {
+          "checkpoint_end_fs": 9100,
+          "expected_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "id": "c2",
+          "kind": "checkpoint",
+          "observed_sha256": "9c0abe51c6e6655d81de2d044d4fb194931f058c0426c67c7285d8f5657ed64a",
+          "retained": true,
+          "run_id": "synthetic",
+          "segment_id": "s2",
+          "size_bytes": 2
+        }
+      ],
+      "input_bundle_id": "inputs-s0",
+      "run_id": "synthetic",
+      "segments": []
+    },
+    "name": "empty_ledger"
+  }
+]

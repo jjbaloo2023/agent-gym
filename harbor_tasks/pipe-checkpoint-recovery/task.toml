@@ -1,0 +1,34 @@
+version = "1.0"
+artifacts = [
+    "/app/output/checkpoint.json",
+    "/app/output/recovery.json",
+    "/app/candidates/snapshot-a.json",
+    "/app/candidates/snapshot-b.json",
+    "/app/candidates/snapshot-c.json",
+    "/app/candidates/snapshot-d.json",
+    "/app/candidates/snapshot-e.json",
+]
+
+[metadata]
+category = "scientific-computing"
+tags = ["agent-gym", "analytical-pipe", "checkpoint-recovery"]
+source = "agent_gym/core.py"
+runtime_source_sha256 = "d074cd6fa9843ce6833a40e9beef87fd57cdb8a46fdca69d94259a0d325779ad"
+verification = "synthetic"
+
+[verifier]
+timeout_sec = 45
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 300
+network_mode = "allowlist"
+allowed_hosts = ["api.openai.com", "auth.openai.com", "chatgpt.com"]
+
+[environment]
+cpus = 1
+memory_mb = 1024
+storage_mb = 1024

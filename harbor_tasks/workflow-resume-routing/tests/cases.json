@@ -1,0 +1,1473 @@
+[
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "intake",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "measure",
+            "status": "failed",
+            "step": 2
+          },
+          {
+            "node_id": "review",
+            "status": "completed",
+            "step": 3
+          },
+          {
+            "node_id": "publish",
+            "status": "completed",
+            "step": 4
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "intake_used": true,
+          "published": true,
+          "qc": "outlier",
+          "reviewed": true,
+          "run_tag": "fresh"
+        },
+        "status": "completed",
+        "step": 4,
+        "terminal_status": "completed"
+      },
+      "new_calls": [
+        "measure",
+        "review",
+        "publish"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "measure",
+        "history": [
+          {
+            "node_id": "intake",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "intake_used": true
+        },
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {
+          "run_tag": "fresh"
+        }
+      },
+      "workflow": {
+        "entrypoint": "intake",
+        "heartbeat_interval_seconds": 5,
+        "id": "paused-failure-route",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "intake",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "intake_used": true
+              }
+            },
+            "next": "measure",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "measure",
+            "inputs": {
+              "outcome": "failed",
+              "updates": {
+                "qc": "outlier"
+              }
+            },
+            "next": "publish",
+            "routes": {
+              "failed": "review"
+            }
+          },
+          {
+            "handler": "fixture",
+            "id": "review",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "reviewed": true
+              }
+            },
+            "next": "publish",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "publish",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "published": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "paused-failure-route"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "read",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "fit",
+            "status": "failed",
+            "step": 2
+          }
+        ],
+        "in_flight": null,
+        "state": {},
+        "status": "failed",
+        "step": 2,
+        "terminal_status": "failed"
+      },
+      "new_calls": [
+        "fit"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "fit",
+        "history": [
+          {
+            "node_id": "read",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {},
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {}
+      },
+      "workflow": {
+        "entrypoint": "read",
+        "heartbeat_interval_seconds": 5,
+        "id": "no-implicit-failure-edge",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "read",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {}
+            },
+            "next": "fit",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "fit",
+            "inputs": {
+              "outcome": "failed",
+              "updates": {}
+            },
+            "next": "report",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "report",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "reported": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "no-implicit-failure-edge"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "stop",
+            "status": "failed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "finished": true
+        },
+        "status": "failed",
+        "step": 1,
+        "terminal_status": "failed"
+      },
+      "new_calls": []
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "stop",
+            "status": "failed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "finished": true
+        },
+        "status": "failed",
+        "step": 1,
+        "terminal_status": "failed"
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {}
+      },
+      "workflow": {
+        "entrypoint": "stop",
+        "heartbeat_interval_seconds": 5,
+        "id": "terminal-failure-repeat",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "stop",
+            "inputs": {
+              "outcome": "failed",
+              "updates": {
+                "finished": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "terminal-failure-repeat"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "import",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "interpret",
+            "status": "needs_input",
+            "step": 2
+          },
+          {
+            "node_id": "interpret",
+            "status": "completed",
+            "step": 3
+          },
+          {
+            "node_id": "archive",
+            "status": "completed",
+            "step": 4
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "archived": true,
+          "calculation": "ready",
+          "origin": "revised",
+          "resolved": [
+            2,
+            3,
+            4
+          ],
+          "spacing": [
+            2,
+            3,
+            4
+          ]
+        },
+        "status": "completed",
+        "step": 4,
+        "terminal_status": "completed"
+      },
+      "new_calls": [
+        "interpret",
+        "archive"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "interpret",
+        "history": [
+          {
+            "node_id": "import",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "interpret",
+            "status": "needs_input",
+            "step": 2
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "origin": "synthetic"
+        },
+        "status": "needs_input",
+        "step": 2,
+        "terminal_status": "needs_input"
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {
+          "origin": "revised",
+          "spacing": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "workflow": {
+        "entrypoint": "import",
+        "heartbeat_interval_seconds": 5,
+        "id": "resume-changed-input",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "import",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "origin": "synthetic"
+              }
+            },
+            "next": "interpret",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "interpret",
+            "inputs": {
+              "copy_to": "resolved",
+              "outcome": "completed",
+              "require": "spacing",
+              "updates": {
+                "calculation": "ready"
+              }
+            },
+            "next": "archive",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "archive",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "archived": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "resume-changed-input"
+  },
+  {
+    "expected": {
+      "accepted": false,
+      "checkpoint": {
+        "current_node": "interpret",
+        "history": [
+          {
+            "node_id": "import",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "interpret",
+            "status": "needs_input",
+            "step": 2
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "origin": "synthetic"
+        },
+        "status": "needs_input",
+        "step": 2,
+        "terminal_status": "needs_input"
+      },
+      "new_calls": []
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "interpret",
+        "history": [
+          {
+            "node_id": "import",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "interpret",
+            "status": "needs_input",
+            "step": 2
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "origin": "synthetic"
+        },
+        "status": "needs_input",
+        "step": 2,
+        "terminal_status": "needs_input"
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {
+          "origin": "synthetic"
+        }
+      },
+      "workflow": {
+        "entrypoint": "import",
+        "heartbeat_interval_seconds": 5,
+        "id": "reject-unchanged-input",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "import",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "origin": "synthetic"
+              }
+            },
+            "next": "interpret",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "interpret",
+            "inputs": {
+              "copy_to": "resolved",
+              "outcome": "completed",
+              "require": "spacing",
+              "updates": {
+                "calculation": "ready"
+              }
+            },
+            "next": "archive",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "archive",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "archived": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "reject-unchanged-input"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": "interpret",
+        "history": [
+          {
+            "node_id": "import",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "interpret",
+            "status": "needs_input",
+            "step": 2
+          },
+          {
+            "node_id": "interpret",
+            "status": "needs_input",
+            "step": 3
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "notes": {
+            "override": 3
+          },
+          "origin": "synthetic"
+        },
+        "status": "needs_input",
+        "step": 3,
+        "terminal_status": "needs_input"
+      },
+      "new_calls": [
+        "interpret"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "interpret",
+        "history": [
+          {
+            "node_id": "import",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "interpret",
+            "status": "needs_input",
+            "step": 2
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "origin": "synthetic"
+        },
+        "status": "needs_input",
+        "step": 2,
+        "terminal_status": "needs_input"
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {
+          "notes": {
+            "override": 3
+          }
+        }
+      },
+      "workflow": {
+        "entrypoint": "import",
+        "heartbeat_interval_seconds": 5,
+        "id": "needs-input-twice",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "import",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "origin": "synthetic"
+              }
+            },
+            "next": "interpret",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "interpret",
+            "inputs": {
+              "copy_to": "resolved",
+              "outcome": "completed",
+              "require": "spacing",
+              "updates": {
+                "calculation": "ready"
+              }
+            },
+            "next": "archive",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "archive",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "archived": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "needs-input-twice"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "read",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "fit",
+            "status": "unknown",
+            "step": 2
+          }
+        ],
+        "in_flight": null,
+        "state": {},
+        "status": "unknown",
+        "step": 2,
+        "terminal_status": "unknown"
+      },
+      "new_calls": [
+        "fit"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "fit",
+        "history": [
+          {
+            "node_id": "read",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {},
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {}
+      },
+      "workflow": {
+        "entrypoint": "read",
+        "heartbeat_interval_seconds": 5,
+        "id": "timeout-is-unknown",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "read",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {}
+            },
+            "next": "fit",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "fit",
+            "inputs": {
+              "outcome": "timeout",
+              "updates": {
+                "discard": true
+              }
+            },
+            "next": "report",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "report",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "reported": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "timeout-is-unknown"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "read",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "fit",
+            "status": "unknown",
+            "step": 2
+          },
+          {
+            "node_id": "report",
+            "status": "completed",
+            "step": 3
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "reported": true
+        },
+        "status": "completed",
+        "step": 3,
+        "terminal_status": "completed"
+      },
+      "new_calls": [
+        "fit",
+        "report"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "fit",
+        "history": [
+          {
+            "node_id": "read",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {},
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {}
+      },
+      "workflow": {
+        "entrypoint": "read",
+        "heartbeat_interval_seconds": 5,
+        "id": "explicit-unknown-route",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "read",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {}
+            },
+            "next": "fit",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "fit",
+            "inputs": {
+              "outcome": "timeout",
+              "updates": {}
+            },
+            "next": null,
+            "routes": {
+              "unknown": "report"
+            }
+          },
+          {
+            "handler": "fixture",
+            "id": "report",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "reported": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "explicit-unknown-route"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": "save",
+        "history": [
+          {
+            "node_id": "prepare",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": {
+          "node_id": "save",
+          "step": 2
+        },
+        "state": {
+          "prepared": true
+        },
+        "status": "unknown",
+        "step": 2,
+        "terminal_status": "unknown"
+      },
+      "new_calls": []
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "save",
+        "history": [
+          {
+            "node_id": "prepare",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": {
+          "node_id": "save",
+          "step": 2
+        },
+        "state": {
+          "prepared": true
+        },
+        "status": "running",
+        "step": 2,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {
+          "discard_me": true
+        }
+      },
+      "workflow": {
+        "entrypoint": "prepare",
+        "heartbeat_interval_seconds": 5,
+        "id": "recover-in-flight",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "prepare",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "prepared": true
+              }
+            },
+            "next": "save",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "save",
+            "inputs": {
+              "outcome": "interrupt",
+              "updates": {}
+            },
+            "next": "close",
+            "routes": {
+              "unknown": "close"
+            }
+          },
+          {
+            "handler": "fixture",
+            "id": "close",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "closed": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "recover-in-flight"
+  },
+  {
+    "expected": {
+      "accepted": false,
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "depart",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "finished": true
+        },
+        "status": "completed",
+        "step": 1,
+        "terminal_status": "completed"
+      },
+      "new_calls": []
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "depart",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "finished": true
+        },
+        "status": "completed",
+        "step": 1,
+        "terminal_status": "completed"
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {
+          "extra": 1
+        }
+      },
+      "workflow": {
+        "entrypoint": "depart",
+        "heartbeat_interval_seconds": 5,
+        "id": "terminal-update-rejected",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "depart",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "finished": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "terminal-update-rejected"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": "measure",
+        "history": [
+          {
+            "node_id": "intake",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "calibration": "new",
+          "intake_used": true
+        },
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "new_calls": []
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "measure",
+        "history": [
+          {
+            "node_id": "intake",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "intake_used": true
+        },
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": 0,
+        "state_updates": {
+          "calibration": "new"
+        }
+      },
+      "workflow": {
+        "entrypoint": "intake",
+        "heartbeat_interval_seconds": 5,
+        "id": "resume-zero-transitions",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "intake",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "intake_used": true
+              }
+            },
+            "next": "measure",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "measure",
+            "inputs": {
+              "outcome": "failed",
+              "updates": {
+                "qc": "outlier"
+              }
+            },
+            "next": "publish",
+            "routes": {
+              "failed": "review"
+            }
+          },
+          {
+            "handler": "fixture",
+            "id": "review",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "reviewed": true
+              }
+            },
+            "next": "publish",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "publish",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "published": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "resume-zero-transitions"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": "review",
+        "history": [
+          {
+            "node_id": "intake",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "measure",
+            "status": "failed",
+            "step": 2
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "intake_used": true,
+          "qc": "outlier"
+        },
+        "status": "paused",
+        "step": 2,
+        "terminal_status": null
+      },
+      "new_calls": [
+        "measure"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "measure",
+        "history": [
+          {
+            "node_id": "intake",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "intake_used": true
+        },
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": 1,
+        "state_updates": {}
+      },
+      "workflow": {
+        "entrypoint": "intake",
+        "heartbeat_interval_seconds": 5,
+        "id": "resume-one-transition",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "intake",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "intake_used": true
+              }
+            },
+            "next": "measure",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "measure",
+            "inputs": {
+              "outcome": "failed",
+              "updates": {
+                "qc": "outlier"
+              }
+            },
+            "next": "publish",
+            "routes": {
+              "failed": "review"
+            }
+          },
+          {
+            "handler": "fixture",
+            "id": "review",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "reviewed": true
+              }
+            },
+            "next": "publish",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "publish",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "published": true
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "resume-one-transition"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": "collect",
+        "history": [
+          {
+            "node_id": "collect",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "collect",
+            "status": "completed",
+            "step": 2
+          },
+          {
+            "node_id": "collect",
+            "status": "completed",
+            "step": 3
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "started": true
+        },
+        "status": "unknown",
+        "step": 3,
+        "terminal_status": "unknown"
+      },
+      "new_calls": [
+        "collect",
+        "collect"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "collect",
+        "history": [
+          {
+            "node_id": "collect",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "started": true
+        },
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": 2,
+        "state_updates": {}
+      },
+      "workflow": {
+        "entrypoint": "collect",
+        "heartbeat_interval_seconds": 5,
+        "id": "loop-cumulative-budget",
+        "max_runtime_seconds": 300,
+        "max_steps": 3,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "collect",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "started": true
+              }
+            },
+            "next": "collect",
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "loop-cumulative-budget"
+  },
+  {
+    "expected": {
+      "accepted": true,
+      "checkpoint": {
+        "current_node": null,
+        "history": [
+          {
+            "node_id": "read",
+            "status": "completed",
+            "step": 1
+          },
+          {
+            "node_id": "select",
+            "status": "completed",
+            "step": 2
+          },
+          {
+            "node_id": "correct",
+            "status": "completed",
+            "step": 3
+          }
+        ],
+        "in_flight": null,
+        "state": {
+          "choice": "explicit"
+        },
+        "status": "completed",
+        "step": 3,
+        "terminal_status": "completed"
+      },
+      "new_calls": [
+        "select",
+        "correct"
+      ]
+    },
+    "input": {
+      "checkpoint": {
+        "current_node": "select",
+        "history": [
+          {
+            "node_id": "read",
+            "status": "completed",
+            "step": 1
+          }
+        ],
+        "in_flight": null,
+        "state": {},
+        "status": "paused",
+        "step": 1,
+        "terminal_status": null
+      },
+      "resume": {
+        "max_transitions": null,
+        "state_updates": {}
+      },
+      "workflow": {
+        "entrypoint": "read",
+        "heartbeat_interval_seconds": 5,
+        "id": "completion-route-precedes-next",
+        "max_runtime_seconds": 300,
+        "max_steps": 12,
+        "nodes": [
+          {
+            "handler": "fixture",
+            "id": "read",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {}
+            },
+            "next": "select",
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "select",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {}
+            },
+            "next": "wrong",
+            "routes": {
+              "completed": "correct"
+            }
+          },
+          {
+            "handler": "fixture",
+            "id": "wrong",
+            "inputs": {
+              "outcome": "failed",
+              "updates": {}
+            },
+            "next": null,
+            "routes": {}
+          },
+          {
+            "handler": "fixture",
+            "id": "correct",
+            "inputs": {
+              "outcome": "completed",
+              "updates": {
+                "choice": "explicit"
+              }
+            },
+            "next": null,
+            "routes": {}
+          }
+        ],
+        "schema_version": 1,
+        "stall_after_seconds": 60,
+        "version": "1"
+      }
+    },
+    "name": "completion-route-precedes-next"
+  }
+]

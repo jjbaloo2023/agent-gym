@@ -10,6 +10,7 @@ Current experiments include:
 - **Pipe-flow optimization:** a lightweight analytical baseline with deterministic search, checkpoint/restart, and parallel replicas.
 - **Venturi CAD and CFD:** geometry construction in FreeCAD, meshing with Gmsh, and OpenFOAM experiments covering solver execution, correction, and recovery.
 - **ENTH molecular dynamics:** GROMACS preparation, bounded simulation runs, restart workflows, and analysis toward a published protein–membrane benchmark.
+- **[Harbor task suite](harbor_tools/README.md):** 12 Terminal-Bench-style scientific tasks with separate Docker verifiers. See the [December 2026 evaluation](harbor_tools/RESULTS.md) for the first model comparison.
 
 This is an experimental evaluation workspace. The scientific pilots include assisted runs and partial results; they are not independent model rankings or completed physical validation.
 

@@ -1,0 +1,25 @@
+version = "1.0"
+artifacts = ["/app/output/designs.json", "/app/pipe-designs.json"]
+
+[metadata]
+category = "scientific-computing"
+tags = ["agent-gym", "analytical-pipe", "constrained-optimization"]
+source = "benchmarks/pipe-flow/protocol.json"
+verification = "synthetic"
+
+[verifier]
+timeout_sec = 45
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 300
+network_mode = "allowlist"
+allowed_hosts = ["api.openai.com", "auth.openai.com", "chatgpt.com"]
+
+[environment]
+cpus = 1
+memory_mb = 1024
+storage_mb = 1024

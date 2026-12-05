@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.gz binary
+*.pdf binary
+*.png binary
+*.step binary
+*.fcs binary
+*.jsonl -text
+**/candidates/*.json -text

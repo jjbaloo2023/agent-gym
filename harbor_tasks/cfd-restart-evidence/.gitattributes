@@ -1,0 +1,2 @@
+environment/workspace/bundle/** -text
+*.sh text eol=lf

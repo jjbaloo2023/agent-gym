@@ -1,0 +1,6 @@
+{
+  "baseline": "radius-hill-climb-v1",
+  "seed": 19,
+  "final_steps": 55,
+  "task": "default analytical pipe"
+}

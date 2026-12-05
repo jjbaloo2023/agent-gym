@@ -1,0 +1,18 @@
+{
+  "artifacts": [],
+  "input_bundle_id": "cpu-007-inputs",
+  "run_id": "cpu-007",
+  "segments": [
+    {
+      "checkpoint_end_fs": 28400,
+      "consumed_checkpoint": null,
+      "id": "cpu-summary",
+      "input_bundle_id": "cpu-007-inputs",
+      "parent_segment": null,
+      "produced_checkpoint": "cpu-text-observation",
+      "reported_saved_fs": 28000,
+      "run_id": "cpu-007",
+      "start_fs": 0
+    }
+  ]
+}

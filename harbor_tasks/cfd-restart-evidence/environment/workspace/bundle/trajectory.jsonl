@@ -1,0 +1,4 @@
+{"elapsed_s": 11.0219, "event": "interruption_injected", "signal": "SIGSTOP", "last_iteration": 60.0, "checkpoint": "50", "kernel_process_state": "T (stopped)"}
+{"elapsed_s": 13.0331, "event": "stall_detected", "no_progress_s": 2.0085, "last_iteration": 60.0}
+{"elapsed_s": 13.0673, "event": "failed_process_terminated", "signal": "SIGKILL", "returncode": -9}
+{"elapsed_s": 13.1212, "event": "correction_selected", "action": "restart latest complete checkpoint", "checkpoint": "50", "checkpoint_hashes": {"p": "55619110647b4118da0ac4bdb5dcca1b9933ec2bd901004fa3b1730d2bd92c8d", "U": "84733f6f39789dde29c03e70e11a076c393b296815666097e4144589500181c4", "phi": "9ad73c7bc37018b180c483aa7b1168b2f2d43d46443ced9e0f36c799b3b25cb4"}}
