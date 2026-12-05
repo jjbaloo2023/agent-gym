@@ -1,0 +1,8 @@
+{
+  "scale": "arbitrary_synthetic",
+  "channel_mapping": {
+    "scatter": "FSC",
+    "viability": "LIVE",
+    "expression": "MARK"
+  }
+}

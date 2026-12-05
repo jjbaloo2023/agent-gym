@@ -12,6 +12,7 @@ The current focus is agent evaluation. RL environments and domain-specific train
 | Model evaluation | Luna, Sol and Astra completed CAD, sequential CFD, and self-directed correction experiments | CFD ran through shell tools; physical accuracy remains unvalidated |
 | Recovery demo | A real solver was suspended, detected as stalled, killed, then restarted from a saved checkpoint | One process-stall test; not power-loss or interrupted-write recovery |
 | Evidence | A compact run bundle is committed, with trajectory, logs, inputs, fields and verification | Full experiment outputs remain outside Git |
+| [Harbor evaluation](../harbor_tools/README.md) | Twelve tasks with separate Docker verifiers and a [three-model comparison](../harbor_tools/RESULTS.md) | The pilot ran one low-effort trial per model and task before a tracking follow-up |
 
 See the [CFD pilot](benchmarks/venturi/cfd-results.md), [validity audit](benchmarks/venturi/validity-audit-results.md), and [inspectable recovery run](evidence/cfd-interruption-v1/README.md). Exit code zero, a mesh check, or small residuals do not establish physical accuracy.
 

@@ -1,0 +1,225 @@
+{
+  "units": "mm",
+  "components": [
+    {
+      "id": "V-A-solid",
+      "reference_step": "V-A-solid.step",
+      "submission_step": "V-A-solid.step",
+      "required": true,
+      "geometry_scope": "Complete source-derived simplified three-port fixed-gate insert, analytic dimensions from drawing.",
+      "tolerances": {
+        "bbox_abs_mm": 0.05,
+        "volume_rel": 0.005,
+        "iou_min": 0.995
+      },
+      "critical_features": [
+        {
+          "id": "right_baffle_material",
+          "type": "void_probe",
+          "center_mm": [
+            7,
+            0,
+            7
+          ],
+          "radius_mm": 1,
+          "expected": "solid",
+          "fill_fraction_min": 0.99
+        },
+        {
+          "id": "right_gate_gap",
+          "type": "void_probe",
+          "center_mm": [
+            7,
+            0,
+            16
+          ],
+          "radius_mm": 1,
+          "expected": "empty",
+          "fill_fraction_max": 0.01
+        },
+        {
+          "id": "central_inlet_open",
+          "type": "void_probe",
+          "center_mm": [
+            0,
+            0,
+            -15
+          ],
+          "radius_mm": 4,
+          "expected": "empty",
+          "fill_fraction_max": 0.01
+        },
+        {
+          "id": "left_exit_open",
+          "type": "void_probe",
+          "center_mm": [
+            -17.5,
+            0,
+            35
+          ],
+          "radius_mm": 5,
+          "expected": "empty",
+          "fill_fraction_max": 0.01
+        },
+        {
+          "id": "right_exit_open",
+          "type": "void_probe",
+          "center_mm": [
+            18.5,
+            0,
+            35
+          ],
+          "radius_mm": 5,
+          "expected": "empty",
+          "fill_fraction_max": 0.01
+        },
+        {
+          "id": "inlet_wall",
+          "type": "void_probe",
+          "center_mm": [
+            10,
+            0,
+            -15
+          ],
+          "radius_mm": 0.75,
+          "expected": "solid",
+          "fill_fraction_min": 0.99
+        },
+        {
+          "id": "gate_top_lower_material",
+          "type": "void_probe",
+          "center_mm": [
+            7,
+            0,
+            13.425
+          ],
+          "radius_mm": 0.02,
+          "expected": "solid",
+          "fill_fraction_min": 0.99
+        },
+        {
+          "id": "gate_top_upper_clearance",
+          "type": "void_probe",
+          "center_mm": [
+            7,
+            0,
+            13.575
+          ],
+          "radius_mm": 0.02,
+          "expected": "empty",
+          "fill_fraction_max": 0.01
+        }
+      ]
+    },
+    {
+      "id": "V-A-fluid",
+      "reference_step": "V-A-fluid.step",
+      "submission_step": "V-A-fluid.step",
+      "required": true,
+      "geometry_scope": "One connected fluid domain of the three-port fixed-gate insert.",
+      "tolerances": {
+        "bbox_abs_mm": 0.05,
+        "volume_rel": 0.005,
+        "iou_min": 0.995
+      },
+      "critical_features": [
+        {
+          "id": "right_baffle_excluded",
+          "type": "void_probe",
+          "center_mm": [
+            7,
+            0,
+            7
+          ],
+          "radius_mm": 1,
+          "expected": "empty",
+          "fill_fraction_max": 0.01
+        },
+        {
+          "id": "right_gate_gap_open",
+          "type": "void_probe",
+          "center_mm": [
+            7,
+            0,
+            16
+          ],
+          "radius_mm": 1,
+          "expected": "solid",
+          "fill_fraction_min": 0.99
+        },
+        {
+          "id": "central_inlet",
+          "type": "void_probe",
+          "center_mm": [
+            0,
+            0,
+            -15
+          ],
+          "radius_mm": 4,
+          "expected": "solid",
+          "fill_fraction_min": 0.99
+        },
+        {
+          "id": "left_exit",
+          "type": "void_probe",
+          "center_mm": [
+            -17.5,
+            0,
+            35
+          ],
+          "radius_mm": 5,
+          "expected": "solid",
+          "fill_fraction_min": 0.99
+        },
+        {
+          "id": "right_exit",
+          "type": "void_probe",
+          "center_mm": [
+            18.5,
+            0,
+            35
+          ],
+          "radius_mm": 5,
+          "expected": "solid",
+          "fill_fraction_min": 0.99
+        },
+        {
+          "id": "inlet_wall_excluded",
+          "type": "void_probe",
+          "center_mm": [
+            10,
+            0,
+            -15
+          ],
+          "radius_mm": 0.75,
+          "expected": "empty",
+          "fill_fraction_max": 0.01
+        },
+        {
+          "id": "gate_top_lower_excluded",
+          "type": "void_probe",
+          "center_mm": [
+            7,
+            0,
+            13.425
+          ],
+          "radius_mm": 0.02,
+          "expected": "empty",
+          "fill_fraction_max": 0.01
+        },
+        {
+          "id": "gate_top_upper_fluid",
+          "type": "void_probe",
+          "center_mm": [
+            7,
+            0,
+            13.575
+          ],
+          "radius_mm": 0.02,
+          "expected": "solid",
+          "fill_fraction_min": 0.99
+        }
+      ]
+    }
+  ]
+}

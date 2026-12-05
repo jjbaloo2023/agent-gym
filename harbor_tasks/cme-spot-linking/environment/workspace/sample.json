@@ -1,0 +1,9 @@
+{
+  "frame_interval_s": 0.5,
+  "observations": [
+    {"observation_id": 12, "frame": 2, "x": 1, "y": 1},
+    {"observation_id": 10, "frame": 0, "x": 0, "y": 0},
+    {"observation_id": 13, "frame": 2, "x": 10, "y": 10},
+    {"observation_id": 11, "frame": 1, "x": 1, "y": 0}
+  ]
+}

@@ -1,0 +1,25 @@
+schema_version = "1.4"
+source = "Agent Gym agent_gym/cad_worker.py and scripts/test-science-mcp.py"
+artifacts = ["/app/solve.py"]
+
+[metadata]
+difficulty = "medium"
+category = "scientific-computing"
+tags = ["cad-metrology", "analytic-geometry", "synthetic-verification"]
+
+[agent]
+timeout_sec = 300.0
+network_mode = "allowlist"
+allowed_hosts = ["api.openai.com", "auth.openai.com", "chatgpt.com"]
+
+[verifier]
+timeout_sec = 30.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[environment]
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048

@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "id": "default",
+      "length_m": 1.0,
+      "catalog": {"min_radius_um": 3000, "max_radius_um": 20000, "step_um": 25},
+      "scenarios": [
+        {"id": "nominal", "flow_m3_s": 1e-6, "viscosity_pa_s": 0.001, "density_kg_m3": 1000, "target_drop_pa": 4.0, "min_drop_pa": 3.96, "max_drop_pa": 4.04}
+      ]
+    },
+    {
+      "id": "longer_higher_flow",
+      "length_m": 1.5,
+      "catalog": {"min_radius_um": 3000, "max_radius_um": 20000, "step_um": 25},
+      "scenarios": [
+        {"id": "nominal", "flow_m3_s": 2e-6, "viscosity_pa_s": 0.001, "density_kg_m3": 1000, "target_drop_pa": 6.0, "min_drop_pa": 5.94, "max_drop_pa": 6.06}
+      ]
+    },
+    {
+      "id": "higher_viscosity_small_start",
+      "length_m": 1.0,
+      "catalog": {"min_radius_um": 3000, "max_radius_um": 20000, "step_um": 25},
+      "scenarios": [
+        {"id": "nominal", "flow_m3_s": 1e-6, "viscosity_pa_s": 0.002, "density_kg_m3": 1000, "target_drop_pa": 4.0, "min_drop_pa": 3.96, "max_drop_pa": 4.04}
+      ]
+    },
+    {
+      "id": "temperature_and_flow_envelope",
+      "length_m": 2.4,
+      "catalog": {"min_radius_um": 5200, "max_radius_um": 12500, "step_um": 50},
+      "scenarios": [
+        {"id": "cold", "flow_m3_s": 4.0e-6, "viscosity_pa_s": 0.0014, "density_kg_m3": 1004, "target_drop_pa": 6.0, "min_drop_pa": 4.5, "max_drop_pa": 8.5},
+        {"id": "nominal", "flow_m3_s": 4.6e-6, "viscosity_pa_s": 0.001, "density_kg_m3": 998, "target_drop_pa": 6.0, "min_drop_pa": 4.5, "max_drop_pa": 7.0},
+        {"id": "warm", "flow_m3_s": 5.0e-6, "viscosity_pa_s": 0.00086, "density_kg_m3": 990, "target_drop_pa": 6.0, "min_drop_pa": 4.0, "max_drop_pa": 7.0}
+      ]
+    },
+    {
+      "id": "laminar_limit_active",
+      "length_m": 1.6,
+      "catalog": {"min_radius_um": 3500, "max_radius_um": 10000, "step_um": 100},
+      "scenarios": [
+        {"id": "high_speed", "flow_m3_s": 2e-5, "viscosity_pa_s": 0.001, "density_kg_m3": 1000, "target_drop_pa": 60.0, "min_drop_pa": 35.0, "max_drop_pa": 70.0},
+        {"id": "low_speed", "flow_m3_s": 1.7e-5, "viscosity_pa_s": 0.001, "density_kg_m3": 998, "target_drop_pa": 50.0, "min_drop_pa": 28.0, "max_drop_pa": 60.0}
+      ]
+    },
+    {
+      "id": "contradictory_pressure_windows",
+      "length_m": 0.9,
+      "catalog": {"min_radius_um": 3000, "max_radius_um": 16000, "step_um": 50},
+      "scenarios": [
+        {"id": "low_flow", "flow_m3_s": 1e-6, "viscosity_pa_s": 0.001, "density_kg_m3": 1000, "target_drop_pa": 5.0, "min_drop_pa": 4.9, "max_drop_pa": 5.1},
+        {"id": "high_flow", "flow_m3_s": 2e-6, "viscosity_pa_s": 0.001, "density_kg_m3": 1000, "target_drop_pa": 5.0, "min_drop_pa": 4.9, "max_drop_pa": 5.1}
+      ]
+    },
+    {
+      "id": "catalog_gap",
+      "length_m": 1.0,
+      "catalog": {"min_radius_um": 4000, "max_radius_um": 9000, "step_um": 1000},
+      "scenarios": [
+        {"id": "nominal", "flow_m3_s": 1e-6, "viscosity_pa_s": 0.001, "density_kg_m3": 1000, "target_drop_pa": 2.8, "min_drop_pa": 2.79, "max_drop_pa": 2.81}
+      ]
+    },
+    {
+      "id": "no_laminar_catalog_entry",
+      "length_m": 2.0,
+      "catalog": {"min_radius_um": 3500, "max_radius_um": 8500, "step_um": 50},
+      "scenarios": [
+        {"id": "high_flow", "flow_m3_s": 3e-5, "viscosity_pa_s": 0.001, "density_kg_m3": 1000, "target_drop_pa": 65.0, "min_drop_pa": 5.0, "max_drop_pa": 1100.0}
+      ]
+    }
+  ]
+}

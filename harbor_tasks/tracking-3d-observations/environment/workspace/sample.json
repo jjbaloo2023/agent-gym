@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "voxel_spacing_um_xyz": [
+      1,
+      0.5,
+      2
+    ],
+    "frame_times_s": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "detections": [
+    {
+      "id": "obs-000",
+      "frame": 2,
+      "xyz_voxel": [
+        6,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obs-001",
+      "frame": 0,
+      "xyz_voxel": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obs-002",
+      "frame": 1,
+      "xyz_voxel": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obs-003",
+      "frame": 3,
+      "xyz_voxel": [
+        8,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obs-004",
+      "frame": 3,
+      "xyz_voxel": [
+        -2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "obs-005",
+      "frame": 0,
+      "xyz_voxel": [
+        -2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "obs-006",
+      "frame": 1,
+      "xyz_voxel": [
+        -2,
+        0,
+        0
+      ]
+    }
+  ],
+  "max_speed_um_s": 2,
+  "max_missing_frames": 1
+}

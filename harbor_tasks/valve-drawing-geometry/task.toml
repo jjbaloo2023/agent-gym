@@ -1,0 +1,30 @@
+version = "1.0"
+artifacts = ["/workspace/V-A-solid.step", "/workspace/V-A-fluid.step"]
+
+[metadata]
+author_name = "Agent Gym"
+difficulty = "hard"
+category = "scientific-computing"
+tags = ["cad", "freecad", "step", "geometry"]
+
+[agent]
+timeout_sec = 780.0
+network_mode = "allowlist"
+allowed_hosts = ["api.openai.com", "auth.openai.com", "chatgpt.com"]
+
+[verifier]
+timeout_sec = 150.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+storage_mb = 3072
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/workspace"
+cpus = 1
+memory_mb = 2048
+storage_mb = 3072

@@ -1,0 +1,8 @@
+environment/workspace/** -text
+environment/workspace/*.pdf binary
+LICENSE*.txt -text whitespace=-blank-at-eof,cr-at-eol
+PROVENANCE.md -text
+solution/*.step binary
+tests/reference/evaluation.json -text
+tests/reference/*.step binary
+*.sh text eol=lf

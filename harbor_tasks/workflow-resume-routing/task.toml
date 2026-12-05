@@ -1,0 +1,28 @@
+schema_version = "1.4"
+source = "Agent Gym agent_gym.workflow checkpoint contract"
+artifacts = ["/app/solve.py"]
+
+[metadata]
+difficulty = "medium"
+category = "scientific-computing"
+tags = ["checkpoint", "workflow", "synthetic-verification"]
+
+[environment]
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048
+
+[agent]
+timeout_sec = 480
+network_mode = "allowlist"
+allowed_hosts = ["api.openai.com", "auth.openai.com", "chatgpt.com"]
+
+[verifier]
+timeout_sec = 55
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048
